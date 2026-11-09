@@ -7,7 +7,7 @@
     const STORAGE_DOCS_KEY = 'cms_documents_v1';
     const STORAGE_PAGES_KEY = 'cms_pages_v1';
     const STORAGE_AUTH_KEY = 'cms_auth_session';
-    const STORAGE_ADMIN_CREDS = 'cms_admin_creds';
+    const STORAGE_ADMIN_CREDS = 'cms_admin_creds_v2';
 
     // Default Seed Documents
     const DEFAULT_DOCUMENTS = [
@@ -163,7 +163,7 @@
     function getAdminCredentials() {
         const stored = getStoredData(STORAGE_ADMIN_CREDS, null);
         if (!stored) {
-            return { username: 'admin', password: 'admin123' };
+            return { username: 'admin', password: '1234' };
         }
         return stored;
     }
@@ -171,6 +171,10 @@
     // Public CMS API
     const CMS = {
         init: function () {
+            // Clean up legacy credentials & persistent auto-login keys
+            localStorage.removeItem('cms_admin_creds');
+            localStorage.removeItem('admin_logged_in');
+
             if (!localStorage.getItem(STORAGE_DOCS_KEY)) {
                 setStoredData(STORAGE_DOCS_KEY, DEFAULT_DOCUMENTS);
             }
@@ -178,7 +182,7 @@
                 setStoredData(STORAGE_PAGES_KEY, DEFAULT_PAGES);
             }
             if (!localStorage.getItem(STORAGE_ADMIN_CREDS)) {
-                setStoredData(STORAGE_ADMIN_CREDS, { username: 'admin', password: 'admin123' });
+                setStoredData(STORAGE_ADMIN_CREDS, { username: 'admin', password: '1234' });
             }
             this.syncNavState();
         },
@@ -196,10 +200,9 @@
                     loginTime: new Date().toISOString()
                 };
                 sessionStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(session));
-                localStorage.setItem('admin_logged_in', 'true');
                 return { success: true, message: 'Logged in successfully' };
             }
-            return { success: false, message: 'Invalid username or password. Default is admin / admin123' };
+            return { success: false, message: 'Invalid username or password.' };
         },
 
         logout: function () {
@@ -210,8 +213,7 @@
 
         isAuthenticated: function () {
             const session = sessionStorage.getItem(STORAGE_AUTH_KEY);
-            const flag = localStorage.getItem('admin_logged_in');
-            return (session !== null) || (flag === 'true');
+            return session !== null;
         },
 
         getCurrentUser: function () {

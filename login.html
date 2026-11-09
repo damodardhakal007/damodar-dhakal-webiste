@@ -36,41 +36,26 @@
 
                 <div id="authAlert" class="auth-alert" style="display:none;"></div>
 
-                <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+                <form id="loginForm" class="auth-form" autocomplete="off" onsubmit="handleLogin(event)">
                     <div class="auth-group">
                         <label for="username"><i class='bx bx-user'></i> Username</label>
-                        <input type="text" id="username" placeholder="Enter username (e.g. admin)" required autocomplete="username" value="admin">
+                        <input type="text" id="username" name="admin_user_field" placeholder="Enter username" required autocomplete="off" autocapitalize="none" spellcheck="false" data-lpignore="true" readonly onfocus="this.removeAttribute('readonly');">
                     </div>
 
                     <div class="auth-group">
                         <label for="password"><i class='bx bx-lock-alt'></i> Password</label>
                         <div class="password-input-wrap">
-                            <input type="password" id="password" placeholder="Enter password" required autocomplete="current-password" value="admin123">
+                            <input type="password" id="password" name="admin_pass_field" placeholder="Enter password" required autocomplete="new-password" data-lpignore="true" readonly onfocus="this.removeAttribute('readonly');">
                             <button type="button" class="toggle-password" onclick="togglePasswordVisibility()" aria-label="Toggle password visibility">
                                 <i class='bx bx-show' id="toggleEye"></i>
                             </button>
                         </div>
                     </div>
 
-                    <div class="auth-options">
-                        <label class="remember-label">
-                            <input type="checkbox" id="rememberMe" checked> Remember me
-                        </label>
-                    </div>
-
                     <button type="submit" class="btn auth-submit-btn">
                         <i class='bx bx-log-in-circle'></i> Sign In to Dashboard
                     </button>
                 </form>
-
-                <div class="credentials-hint">
-                    <div class="hint-header"><i class='bx bx-info-circle'></i> Default Login Credentials</div>
-                    <div class="hint-body">
-                        <div><strong>Username:</strong> <code>admin</code></div>
-                        <div><strong>Password:</strong> <code>admin123</code></div>
-                    </div>
-                    <small>You can change the password anytime inside the Admin Dashboard.</small>
-                </div>
 
                 <div class="auth-footer-link">
                     <a href="index.html"><i class='bx bx-arrow-back'></i> Back to Homepage</a>
@@ -102,7 +87,15 @@
     <script src="script.js"></script>
     <script src="cms.js"></script>
     <script>
-        // If already logged in, redirect straight to admin panel
+        // Ensure inputs are cleared and never auto-saved
+        window.addEventListener('pageshow', () => {
+            const u = document.getElementById('username');
+            const p = document.getElementById('password');
+            if (u) u.value = '';
+            if (p) p.value = '';
+        });
+
+        // If already logged in during current session, redirect straight to admin panel
         if (window.CMS && window.CMS.isAuthenticated()) {
             window.location.href = 'admin.html';
         }
