@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dhakal AI Trader — AI Powered Short-Term Trading Platform for NEPSE</title>
+  <meta name="description" content="AI Powered Short-Term Trading & Quantitative Analysis Platform for Nepal Stock Exchange (NEPSE).">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- TradingView Lightweight Charts (with automatic SVG fallback in charts.js if offline) -->
+  <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js" defer></script>
+</head>
+
+<body>
+  <!-- Live NEPSE Ticker Bar -->
+  <div class="ticker-bar">
+    <div class="ticker-label">
+      <span class="live-dot" id="tickerLiveDot"></span>
+      <span>NEPSE LIVE</span>
+    </div>
+    <div class="ticker-track-wrap">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+  </div>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation (All 25 Modules Organized) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">DA</div>
+        <div>
+          <div class="brand-title">Dhakal AI Trader</div>
+          <div class="brand-sub">NEPSE AI TERMINAL</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-label">Market & AI Core</div>
+        <button class="nav-item active" data-view="dashboard"><i class='bx bxs-dashboard'></i> AI Dashboard <span class="nav-badge">M1</span></button>
+        <button class="nav-item" data-view="predictions"><i class='bx bx-brain'></i> AI Predictions & Score <span class="nav-badge">M5-6</span></button>
+        <button class="nav-item" data-view="forecast"><i class='bx bx-radar'></i> AI Forecast <span class="nav-badge pro">M22</span></button>
+        <button class="nav-item" data-view="strategy"><i class='bx bx-slider-alt'></i> Strategy & Buy/Sell <span class="nav-badge">M3-4</span></button>
+
+        <div class="nav-group-label">Charts & Screening</div>
+        <button class="nav-item" data-view="charts"><i class='bx bx-candlestick'></i> Advanced Chart <span class="nav-badge">M9</span></button>
+        <button class="nav-item" data-view="patterns"><i class='bx bx-shape-triangle'></i> AI Pattern Detection <span class="nav-badge">M10</span></button>
+        <button class="nav-item" data-view="scanner"><i class='bx bx-filter-alt'></i> Smart Scanner <span class="nav-badge">M11</span></button>
+        <button class="nav-item" data-view="heatmap"><i class='bx bxs-grid'></i> Market Heatmap <span class="nav-badge">M12</span></button>
+        <button class="nav-item" data-view="compare"><i class='bx bx-git-compare'></i> Stock Comparison <span class="nav-badge">M17</span></button>
+        <button class="nav-item" data-view="search"><i class='bx bx-search-alt'></i> Advanced Search <span class="nav-badge">M23</span></button>
+
+        <div class="nav-group-label">Portfolio & Risk</div>
+        <button class="nav-item" data-view="portfolio"><i class='bx bx-briefcase'></i> Portfolio Manager <span class="nav-badge">M7</span></button>
+        <button class="nav-item" data-view="advisor"><i class='bx bx-bot'></i> Portfolio AI Advisor <span class="nav-badge pro">M18</span></button>
+        <button class="nav-item" data-view="watchlist"><i class='bx bx-star'></i> Auto Watchlist <span class="nav-badge">M8</span></button>
+        <button class="nav-item" data-view="risk"><i class='bx bx-shield-quarter'></i> Risk Management <span class="nav-badge">M14</span></button>
+        <button class="nav-item" data-view="backtest"><i class='bx bx-history'></i> Backtesting (1M–5Y) <span class="nav-badge pro">M16</span></button>
+
+        <div class="nav-group-label">Intelligence & Execution</div>
+        <button class="nav-item" data-view="news"><i class='bx bx-news'></i> News Intelligence <span class="nav-badge">M13</span></button>
+        <button class="nav-item" data-view="journal"><i class='bx bx-book-open'></i> AI Trade Journal <span class="nav-badge">M15</span></button>
+        <button class="nav-item" data-view="analytics"><i class='bx bx-bar-chart-alt-2'></i> Performance Analytics <span class="nav-badge">M21</span></button>
+        <button class="nav-item" data-view="automation"><i class='bx bx-cog'></i> Safe Automation <span class="nav-badge pro">M20</span></button>
+        <button class="nav-item" data-view="notifications"><i class='bx bx-bell'></i> Notification Center <span class="nav-badge alert" id="navNotifBadge">3</span></button>
+
+        <div class="nav-group-label">Account & Platform</div>
+        <button class="nav-item" data-view="profile"><i class='bx bx-user-circle'></i> Trading Profile <span class="nav-badge">M2</span></button>
+        <button class="nav-item" data-view="admin"><i class='bx bx-shield-alt-2'></i> Admin & Data Sources <span class="nav-badge">M24-25</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="security-pill">
+          <i class='bx bxs-lock-alt'></i>
+          <span>Zero TMS Password Storage</span>
+        </div>
+        <a href="../index.html" class="back-site-link">
+          <span><i class='bx bx-arrow-back'></i> shukdevdhakal.com.np</span>
+          <span>Home</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu"><i class='bx bx-menu'></i></button>
+
+        <button class="quick-search-btn" id="quickSearchBtn">
+          <i class='bx bx-search'></i>
+          <span>Search NEPSE symbol (NABIL, SHPC, EBL...)</span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+
+        <div class="mode-switcher" id="topbarModeSwitcher" title="Module 4: Buy/Sell Signal Mode">
+          <button class="mode-btn" data-mode="BUY_ONLY">Buy Only</button>
+          <button class="mode-btn" data-mode="SELL_ONLY">Sell Only</button>
+          <button class="mode-btn active" data-mode="BOTH">Buy + Sell</button>
+        </div>
+
+        <div class="topbar-actions">
+          <select class="tier-select" id="tierSelect" title="Preview Subscription Tier">
+            <option value="Free">Plan: Free</option>
+            <option value="Pro">Plan: Pro</option>
+            <option value="Premium" selected>Plan: Premium</option>
+          </select>
+
+          <button class="icon-btn active" id="liveToggleBtn" title="Toggle Live Market Simulation">
+            <i class='bx bx-pulse'></i>
+          </button>
+
+          <button class="icon-btn" onclick="DAT.App.navigate('notifications')" title="Notification Center">
+            <i class='bx bx-bell'></i>
+            <span class="notif-dot" id="notifBellDot"></span>
+          </button>
+
+          <button class="icon-btn" onclick="DAT.App.navigate('profile')" title="Personal Trading Profile">
+            <i class='bx bx-user'></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-viewport" id="contentViewport">
+        <!-- Active Module Renders Here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Quick Search Modal (Ctrl+K) -->
+  <div class="modal-backdrop" id="quickSearchModal">
+    <div class="modal-box">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <i class='bx bx-search cyan' style="font-size:20px"></i>
+        <input class="input" id="quickSearchInput" placeholder="Type NEPSE symbol, company name, or sector (e.g. NABIL, Hydro)...">
+        <button class="icon-btn" onclick="DAT.App.closeQuickSearch()"><i class='bx bx-x'></i></button>
+      </div>
+      <div id="quickSearchResults"></div>
+    </div>
+  </div>
+
+  <!-- Safe Order Preparation & Confirmation Modal (Module 20) -->
+  <div class="modal-backdrop" id="orderPrepModal">
+    <div class="modal-box" id="orderPrepBody"></div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <!-- Application Modules (works seamlessly over HTTPS GitHub Pages and local file://) -->
+  <script src="js/nepse-data.js" defer></script>
+  <script src="js/ta-engine.js" defer></script>
+  <script src="js/state.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/views-core.js" defer></script>
+  <script src="js/views-analysis.js" defer></script>
+  <script src="js/views-pro.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+
+</html>
